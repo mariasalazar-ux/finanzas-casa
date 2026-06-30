@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4ed" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Familia" />
+    <title>Finanzas Familiares</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./assets/icon.svg" />
+    <link rel="icon" href="./assets/icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Presupuesto familiar</p>
+          <h1>Finanzas del hogar</h1>
+        </div>
+        <button class="icon-button" id="exportCsv" aria-label="Exportar movimientos" title="Exportar CSV">
+          <span aria-hidden="true">CSV</span>
+        </button>
+      </header>
+
+      <section class="period-band" aria-label="Periodo">
+        <button class="icon-button" id="prevMonth" aria-label="Mes anterior" title="Mes anterior">
+          <span aria-hidden="true">&lt;</span>
+        </button>
+        <label class="month-picker">
+          <span>Mes</span>
+          <input id="monthInput" type="month" />
+        </label>
+        <button class="icon-button" id="nextMonth" aria-label="Mes siguiente" title="Mes siguiente">
+          <span aria-hidden="true">&gt;</span>
+        </button>
+      </section>
+
+      <section class="summary-grid" aria-label="Resumen del mes">
+        <article class="metric balance">
+          <span>Saldo</span>
+          <strong id="balanceAmount">$0</strong>
+        </article>
+        <article class="metric">
+          <span>Ingresos</span>
+          <strong id="incomeAmount">$0</strong>
+        </article>
+        <article class="metric">
+          <span>Gastos</span>
+          <strong id="expenseAmount">$0</strong>
+        </article>
+      </section>
+
+      <section class="progress-band" aria-label="Uso de ingresos">
+        <div class="progress-copy">
+          <span id="spentPercent">0% usado</span>
+          <span id="remainingAmount">$0 disponible</span>
+        </div>
+        <div class="progress-track">
+          <div id="spentBar" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section class="entry-panel" aria-label="Registrar movimiento">
+        <div class="segmented" role="group" aria-label="Tipo de movimiento">
+          <button id="expenseType" class="active" type="button">Gasto</button>
+          <button id="incomeType" type="button">Ingreso</button>
+        </div>
+
+        <form id="entryForm" autocomplete="off">
+          <label>
+            <span>Nombre</span>
+            <input id="description" required maxlength="42" placeholder="Ej: arriendo, sueldo, feria" />
+          </label>
+
+          <div class="form-row">
+            <label>
+              <span>Monto</span>
+              <input id="amount" required inputmode="numeric" placeholder="0" />
+            </label>
+            <label>
+              <span>Fecha</span>
+              <input id="date" required type="date" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              <span>Categoría</span>
+              <select id="category"></select>
+            </label>
+            <label>
+              <span>Persona</span>
+              <select id="person"></select>
+            </label>
+          </div>
+
+          <button class="primary" type="submit" id="submitButton">Agregar gasto</button>
+        </form>
+      </section>
+
+      <section class="quick-section" aria-label="Gastos frecuentes">
+        <div class="section-head">
+          <h2>Frecuentes</h2>
+          <button class="text-button" id="addPersonButton" type="button">Personas</button>
+        </div>
+        <div class="quick-grid" id="quickGrid"></div>
+      </section>
+
+      <section class="breakdown" aria-label="Distribución">
+        <div>
+          <h2>Por categoría</h2>
+          <div id="categoryList" class="bars"></div>
+        </div>
+        <div>
+          <h2>Por persona</h2>
+          <div id="personList" class="bars"></div>
+        </div>
+      </section>
+
+      <section class="movement-section" aria-label="Movimientos">
+        <div class="section-head">
+          <h2>Movimientos</h2>
+          <select id="typeFilter" aria-label="Filtrar por tipo">
+            <option value="all">Todos</option>
+            <option value="expense">Gastos</option>
+            <option value="income">Ingresos</option>
+          </select>
+        </div>
+        <div id="movementList" class="movement-list"></div>
+      </section>
+    </main>
+
+    <dialog id="personDialog">
+      <form method="dialog" class="dialog-panel">
+        <div class="section-head">
+          <h2>Grupo familiar</h2>
+          <button class="icon-button" value="close" aria-label="Cerrar" title="Cerrar">
+            <span aria-hidden="true">x</span>
+          </button>
+        </div>
+        <label>
+          <span>Nueva persona</span>
+          <input id="newPersonName" maxlength="28" placeholder="Ej: Mamá, Papá, Hija" />
+        </label>
+        <button class="primary" id="savePerson" type="button">Agregar persona</button>
+        <div id="peopleChips" class="people-chips"></div>
+      </form>
+    </dialog>
+
+    <template id="emptyState">
+      <div class="empty">
+        <img src="./assets/wallet.svg" alt="" />
+        <p>Aún no hay movimientos en este mes.</p>
+      </div>
+    </template>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
